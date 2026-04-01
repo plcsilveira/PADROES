@@ -1,0 +1,25 @@
+11. Imagine que, no sistema financeiro de uma empresa, o código que gera o
+pagamento dos funcionários é o seguinte:
+
+
+public class PagadorDeFuncionario {
+public void pagaChefe(Chefe chefe) {
+chefe.depositaNaConta(chefe.getSalarioBase() +
+chefe.getBonificacoes());
+
+}
+public void pagaFuncionario(Funcionario funcionario) {
+funcionario.depositaNaConta(funcionario.getSalario() +
+funcionario.getBonus());
+
+}
+public void pagaEstagiario(Estagiario estagiario) {
+estagiario.paga( estagiario.getBolsa() +
+estagiario.getAuxilios());
+
+}
+}
+
+Dica: Repare que as três classes - Chefe, Funcionario e Estagiario - possuem um método para
+depositar o pagamento, um para calcular o valor base do pagamento e um para calcular os
+extras. Será que não dá para extrair essa estrutura comum para uma interface?
